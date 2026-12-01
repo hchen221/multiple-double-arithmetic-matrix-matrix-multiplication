@@ -39,6 +39,11 @@ mini:
 	nvcc -ccbin=$(GPP) floatybits.o TCcuda.o TCtest_mini.o -o minitest
 	./minitest
 
+diagTC:
+	nvcc -ccbin=$(GPP) -arch=sm_80 -c diagwmma.cu
+	nvcc -ccbin=$(GPP) diagwmma.cu -o diagtest
+	./diagtest
+
 invdiag:
 	nvcc -ccbin=$(GPP) -arch=sm_80 -c floatybits.cu
 	nvcc -ccbin=$(GPP) -arch=sm_80 -c double_double_functions.cu
